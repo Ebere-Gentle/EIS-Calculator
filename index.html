@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scientific Calculator</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #0f172a, #1e3a8a, #2563eb);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      color: white;
+    }
+
+    .calculator-container {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(20px);
+      border-radius: 25px;
+      padding: 25px;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
+      max-width: 500px;
+      width: 90%;
+      transition: transform 0.3s ease;
+    }
+
+    .calculator-container:hover {
+      transform: scale(1.01);
+    }
+
+    #screen {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 15px;
+      height: 100px;
+      border-radius: 15px;
+      background-color: rgba(15, 23, 42, 0.85);
+      color: white;
+      margin-bottom: 15px;
+      box-shadow: inset 0 0 10px rgba(0,0,0,0.5);
+    }
+
+    #screenInput, #screenResult {
+      background-color: transparent;
+      border: none;
+      color: white;
+      text-align: right;
+      width: 100%;
+      font-size: 1.4rem;
+      margin: 4px 0;
+      outline: none;
+    }
+
+    #screenResult {
+      font-weight: bold;
+      font-size: 1.6rem;
+      color: #facc15;
+    }
+
+    #on-off {
+      width: 100%;
+      background: linear-gradient(145deg, #ef4444, #b91c1c);
+      color: white;
+      padding: 12px;
+      font-size: 1.2rem;
+      font-weight: bold;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      margin-bottom: 15px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4), inset 0 2px 4px rgba(255,255,255,0.2);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    #on-off:hover {
+      background: linear-gradient(145deg, #facc15, #eab308);
+      color: #1e293b;
+      transform: translateY(-2px);
+    }
+
+    #keys {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    input[type="button"] {
+      flex: 1 1 calc(20% - 8px);
+      max-width: calc(20% - 8px);
+      height: 55px;
+      border-radius: 12px;
+      border: none;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: white;
+      cursor: pointer;
+      background: linear-gradient(145deg, #1e3a8a, #1e40af);
+      box-shadow: 4px 4px 10px rgba(0,0,0,0.5), inset 0 2px 4px rgba(255,255,255,0.15);
+      transition: transform 0.2s, background 0.3s, filter 0.2s;
+    }
+
+    input[type="button"]:active {
+      transform: translateY(3px);
+      box-shadow: inset 2px 2px 8px rgba(0,0,0,0.5);
+    }
+
+    .specialKey {
+      background: linear-gradient(145deg, #dc2626, #b91c1c);
+    }
+
+    .specialKeyUp {
+      background: linear-gradient(145deg, #16a34a, #15803d);
+    }
+
+    input:hover {
+      filter: brightness(1.2);
+    }
+
+    @media (max-width: 480px) {
+      #screen {
+        height: 80px;
+      }
+
+      input[type="button"] {
+        flex: 1 1 calc(30% - 6px);
+        max-width: calc(30% - 6px);
+        height: 45px;
+        font-size: 1rem;
+      }
+
+      #on-off {
+        font-size: 1rem;
+        padding: 10px;
+      }
+    }
+
+    footer {
+      margin-top: 20px;
+      text-align: center;
+      font-size: 0.9rem;
+      color: #e5e7eb;
+      background: rgba(255, 255, 255, 0.1);
+      padding: 10px 15px;
+      border-radius: 15px;
+      width: 90%;
+      max-width: 500px;
+      line-height: 1.6;
+    }
+
+    footer h3 {
+      margin: 5px 0;
+      color: #facc15;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="calculator-container">
+    <div id="screen">
+      <input id="screenInput" type="text" readonly>
+      <input id="screenResult" type="text" readonly>
+    </div>
+
+    <button id="on-off" onclick="toggleScreen()">ON</button>
+
+    <div id="keys">
+      <div class="row">
+        <input class="specialKeyUp" onclick="showNum('²')" type="button" value="x²">
+        <input class="specialKeyUp" onclick="showNum('³')" type="button" value="x³">
+        <input class="specialKeyUp" onclick="showNum('nCr')" type="button" value="nCr">
+        <input class="specialKeyUp" onclick="showNum('Pol')" type="button" value="Pol">
+        <input class="specialKeyUp" onclick="showNum('log')" type="button" value="Log">
+      </div>
+      <div class="row">
+        <input class="specialKeyUp" onclick="showNum('hyp')" type="button" value="hyp">
+        <input class="specialKeyUp" onclick="showNum('sin')" type="button" value="sin">
+        <input class="specialKeyUp" onclick="showNum('cos')" type="button" value="cos">
+        <input class="specialKeyUp" onclick="showNum('tan')" type="button" value="tan">
+        <input class="specialKeyUp" onclick="showNum('ln')" type="button" value="In">
+      </div>
+      <div class="row">
+        <input class="specialKeyUp" onclick="showNum('±')" type="button" value="±">
+        <input class="specialKeyUp" onclick="showNum('M+')" type="button" value="M+">
+        <input class="specialKeyUp" onclick="showNum('√')" type="button" value="√">
+        <input class="specialKeyUp" onclick="showNum('RCL')" type="button" value="RCL">
+        <input class="specialKeyUp" onclick="showNum('-')" type="button" value="(-)">
+      </div>
+      <div class="row">
+        <input class="specialKeyUp" onclick="showNum('%')" type="button" value="%">
+        <input class="specialKeyUp" onclick="showNum('!')" type="button" value="!">
+        <input class="specialKeyUp" onclick="showNum('<')" type="button" value="<">
+        <input class="specialKeyUp" onclick="showNum('>')" type="button" value=">">
+        <input class="specialKeyUp" onclick="showNum('^')" type="button" value="^">
+      </div>
+      <div class="row">
+        <input onclick="showNum('1')" type="button" value="1">
+        <input onclick="showNum('2')" type="button" value="2">
+        <input onclick="showNum('3')" type="button" value="3">
+        <input onclick="deleteLast()" class="specialKey" type="button" value="DEL">
+        <input onclick="clearScreen()" class="specialKey" type="button" value="AC">
+      </div>
+      <div class="row">
+        <input onclick="showNum('4')" type="button" value="4">
+        <input onclick="showNum('5')" type="button" value="5">
+        <input onclick="showNum('6')" type="button" value="6">
+        <input onclick="showNum('+')" class="specialKey" type="button" value="+">
+        <input onclick="showNum('-')" class="specialKey" type="button" value="-">
+      </div>
+      <div class="row">
+        <input onclick="showNum('7')" type="button" value="7">
+        <input onclick="showNum('8')" type="button" value="8">
+        <input onclick="showNum('9')" type="button" value="9">
+        <input onclick="showNum('*')" class="specialKey" type="button" value="×">
+        <input onclick="showNum('/')" class="specialKey" type="button" value="÷">
+      </div>
+      <div class="row">
+        <input onclick="showNum('0')" type="button" value="0">
+        <input onclick="showNum('00')" type="button" value="00">
+        <input onclick="showNum('.')" type="button" value=".">
+        <input onclick="showNum('π')" class="specialKey" type="button" value="π">
+        <input onclick="calculate()" class="specialKey" type="button" value="=">
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <h3>Designed by Students of EIS Owo</h3>
+    <p>Demilade Victor Ojo • Okiki Jesu Oluwakomiyo • Akhigbe Elvis • Usman Tawakalt • Usman Abdullahi • Surprise Adeseko • Akhigbe Louisa • Oluwadamife Ojo</p>
+  </footer>
+
+  <script>
+    const screenInput = document.getElementById("screenInput");
+    const screenResult = document.getElementById("screenResult");
+    const onOff = document.getElementById("on-off");
+    const screen = document.getElementById("screen");
+
+    let isOff = true;
+
+    function toggleScreen() {
+      isOff = !isOff;
+      if (isOff) {
+        screenInput.value = "";
+        screenResult.value = "";
+        onOff.textContent = "ON";
+        onOff.style.background = "linear-gradient(145deg, #facc15, #eab308)";
+      } else {
+        onOff.textContent = "OFF";
+        onOff.style.background = "linear-gradient(145deg, #ef4444, #b91c1c)";
+      }
+    }
+
+    function showNum(value) {
+      if (!isOff) {
+        screenInput.value += value;
+      }
+    }
+
+    function clearScreen() {
+      screenInput.value = "";
+      screenResult.value = "";
+    }
+
+    function deleteLast() {
+      screenInput.value = screenInput.value.slice(0, -1);
+    }
+
+    function calculate() {
+      if (isOff) return;
+      try {
+        const expression = screenInput.value
+          .replace(/×/g, "*")
+          .replace(/÷/g, "/")
+          .replace(/π/g, "Math.PI")
+          .replace(/\^/g, "**");
+        const result = eval(expression);
+        if (isNaN(result) || result === undefined) throw Error;
+        screenResult.value = result;
+      } catch (e) {
+        screenResult.value = "Invalid Expression";
+      }
+    }
+  </script>
+
+</body>
+</html>
